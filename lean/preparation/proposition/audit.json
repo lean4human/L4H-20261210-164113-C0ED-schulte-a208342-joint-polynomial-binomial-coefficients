@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The base branch yields one at degree zero and zero at degree one for both components.",
+      "clause": "initial-polynomials",
+      "conclusion": "Each initial polynomial has coefficient one at degree zero and zero at every positive degree.",
+      "definitions": "Stage zero stores the two coefficient sequences of the constant polynomial one.",
+      "dependencies": "The stage-zero definitions use natural-number equality and if-then-else in Lean.",
+      "hypotheses": "The recursion starts with the specified pair and imposes no condition on a value of x.",
+      "nonvacuity": "The base pair exists explicitly as two total natural-valued functions on natural degrees.",
+      "quantifiers": "The initial row is fixed to one, and each coefficient function is defined for every natural degree.",
+      "scope_and_credit": "OEIS A208342 FORMULA supplies both initial values in the entry authored by Clark Kimberling.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree zero each shifted term is zero. The first polynomial retains its previous constant term and the second has zero constant term.",
+      "clause": "coupled-recursion",
+      "conclusion": "The first component adds unshifted u to shifted v. The second component adds shifted u and shifted v.",
+      "definitions": "The first projection represents u and the second represents v. Multiplication by x shifts a coefficient from the preceding degree.",
+      "dependencies": "The recursion uses only the preceding stage, natural-number addition and guarded predecessor indices.",
+      "hypotheses": "Each successor step takes both previous components from the same stage. Row n in the source corresponds to stage n minus one.",
+      "nonvacuity": "The successor case determines both coefficient sequences from the explicitly defined base pair.",
+      "quantifiers": "The two recurrence equations apply at every row from two onward and at every natural coefficient degree.",
+      "scope_and_credit": "The two defining lines in OEIS FORMULA describe both sequences. Schulte’s final conjecture targets the first projection.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At column one the degree is zero. At row one the stage is zero, so the diagonal entry is the initial constant.",
+      "clause": "coefficient-index",
+      "conclusion": "The triangle entry is a natural coefficient of the first polynomial, taken at the prescribed degree.",
+      "definitions": "The first projection supplies u at stage n minus one. Column k then selects degree k minus one.",
+      "dependencies": "The definition depends on the first projection of the coefficient recursion and natural-number subtraction.",
+      "hypotheses": "Positive row and column indices make both subtractions correspond to ordinary predecessors.",
+      "nonvacuity": "The admissible pair n equal to one and k equal to one selects the base coefficient one.",
+      "quantifiers": "For every eligible row n and column k, the definition selects exactly one coefficient.",
+      "scope_and_credit": "The OEIS NAME and the coefficient lists in MATHEMATICA describe the triangle of the first polynomial.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The implications include the first column and the diagonal. Zero indices and columns above the row are outside their hypotheses.",
+      "clause": "positive-triangle-domain",
+      "conclusion": "The coefficient identity is required for the entire triangular region specified in the final FORMULA entry.",
+      "definitions": "The row and column labels are one-based, and the natural-number order defines the triangular region.",
+      "dependencies": "The hypotheses use only natural-number order and the transitivity that gives positive n.",
+      "hypotheses": "Positive k and k at most n force n to be positive. Every positive pair in the OEIS range satisfies these two Lean hypotheses.",
+      "nonvacuity": "The domain contains the pair n equal to one and k equal to one, as well as every positive diagonal pair.",
+      "quantifiers": "Both row n and column k are universally quantified natural numbers, with n written first.",
+      "scope_and_credit": "Schulte’s signed FORMULA entry of 7 March 2017 specifies the same index region as the fixed TrureTuring theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Adding one to the range argument includes the upper endpoint. Column one gives only j equal to zero, and on the diagonal the second upper argument is j.",
+      "clause": "binomial-sum",
+      "conclusion": "The natural coefficient equals the sum of products with upper arguments k minus one minus j and n minus k plus j and lower argument j in each factor.",
+      "definitions": "Natural division by two gives the floor of (k minus one) divided by two. Finset.range includes exactly the integers below its argument.",
+      "dependencies": "Finset.range supplies the sum index set and Mathlib Nat.choose supplies both binomial factors.",
+      "hypotheses": "The condition k at most n keeps n minus k nonnegative. The upper bound on j also ensures k minus one minus j is nonnegative.",
+      "nonvacuity": "Every admissible pair has the j equal to zero term, whose two binomial coefficients equal one.",
+      "quantifiers": "For each admissible pair n and k, the natural index j runs from zero through floor((k - 1) / 2), including both endpoints.",
+      "scope_and_credit": "Schulte’s 2017 FORMULA line asserts this exact equality. The fixed TrureTuring declaration proves it for all admissible indices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At lower argument zero the value is one. Beyond the upper argument the value is zero, as used by the upstream support cutoff.",
+      "clause": "natural-binomial-convention",
+      "conclusion": "Each factor uses the standard natural binomial coefficient with j as its lower entry.",
+      "definitions": "Nat.choose takes the upper argument first and the lower argument second, and gives zero when the lower exceeds the upper.",
+      "dependencies": "The imported Mathlib module provides Nat.choose and its out-of-range zero property.",
+      "hypotheses": "The index conditions make both upper arguments natural, and the usual natural binomial convention adds no hypothesis on n or k.",
+      "nonvacuity": "In particular the j equal to zero term always uses two well-defined coefficients equal to one.",
+      "quantifiers": "The convention applies to natural upper and lower arguments in both factors of each summand.",
+      "scope_and_credit": "The OEIS conjecture uses ordinary binomial coefficients, and the frozen README makes this convention explicit.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8889651379edde6ddf71ea3e88d6075eb4f2d03d5c3b79a665e8326c4f52a234",
+  "repository": "lean4human/L4H-20261210-164113-C0ED-schulte-a208342-joint-polynomial-binomial-coefficients",
+  "reviewer_operation": "site-review-rh4ogNCylbWBf6IeeWPSdNyW9Q30qFSsWamQgnAmXNk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The OEIS NAME and coefficient lists identify the first-polynomial triangle. FORMULA gives both initial polynomials and both recurrence equations, followed by Schulte’s single conjectured equality. The frozen source and Lean cover the first-component extraction, all positive row and column pairs in the triangle, the inclusive summation range and both natural binomial factors. The third polynomial in EXAMPLE omits the factor two on x squared, while the defining recurrence, the third table row and the ordinary generating-function expansion agree with each other and the frozen statement.",
+  "source_digest": "76df6b7edef729dcca4d50fb3ffc82e5cd50e5d812638da820d3f785c2804852",
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "该恒等式将三角阵列的每个元素表示为有限个二项式系数乘积之和，给出联立递推中第一个多项式的系数闭式。"
         }
       },
+      "review": {
+        "boundary_cases": "Stage zero gives the initial row and the recurrence zeroes shifted contributions at degree zero. Column one has a singleton sum, and diagonal entries are included.",
+        "correspondence": {
+          "conclusion": "The first-polynomial coefficient equals the sum of the two specified binomial coefficients multiplied at each index through the inclusive floor bound.",
+          "correspondence": "The coefficient recursion implements multiplication by x as an index shift with an explicit zero at degree zero. The Lean range expresses the inclusive displayed upper bound.",
+          "definitions": "A pair of natural-valued coefficient sequences represents the two polynomials, with row n represented by stage n minus one and column k by degree k minus one.",
+          "hypotheses": "The natural indices satisfy positive k and k at most n, exactly the source range because these imply positive n.",
+          "reviewer": "site-review-rh4ogNCylbWBf6IeeWPSdNyW9Q30qFSsWamQgnAmXNk",
+          "scope": "The obligation covers all valid entries of the first-polynomial triangle. The companion polynomial is part of the defining recurrence and the fixed upstream theorem concludes the first-polynomial equality.",
+          "source_statement": "OEIS A208342 NAME and the opening FORMULA entries define the triangle. The final FORMULA entry gives Schulte’s conjectured binomial sum."
+        },
+        "dependencies": "The target imports Mathlib natural-number binomial sums and defines the recursion locally. The candidate proof uses the fixed TrureTuring declaration for the same proposition.",
+        "domains": "Row and column are one-based natural numbers, coefficient degrees and sum indices are natural numbers, and both coefficients in the recurrence are natural-valued.",
+        "evidence": {
+          "audit_sha256": "39862af7cb4b5bbc7df55e7ce5cb5fbaa84ef65a7dcbd9925793ce30184f338a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8889651379edde6ddf71ea3e88d6075eb4f2d03d5c3b79a665e8326c4f52a234"
+        },
+        "nonvacuity": "The first row and first column meet the hypotheses and both sides equal one. Every positive diagonal pair also meets the hypotheses.",
+        "preparer": "site-publication-f1fc12054800aa9665fa60a935f93aeeabd3b09d",
+        "reviewer": "site-review-rh4ogNCylbWBf6IeeWPSdNyW9Q30qFSsWamQgnAmXNk",
+        "source_sha256": "76df6b7edef729dcca4d50fb3ffc82e5cd50e5d812638da820d3f785c2804852",
+        "target_digest": "ce754aa9bf769edc656b4e9ef2130c8c75df202bbcac54e0fd6d8b299bb0ff9b"
+      },
       "source": {
         "authors": [
           "Werner Schulte"
@@ -34,7 +58,7 @@
         "revision": "f1fc12054800aa9665fa60a935f93aeeabd3b09d",
         "sha256": "76df6b7edef729dcca4d50fb3ffc82e5cd50e5d812638da820d3f785c2804852"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ce754aa9bf769edc656b4e9ef2130c8c75df202bbcac54e0fd6d8b299bb0ff9b"
     }
   }
