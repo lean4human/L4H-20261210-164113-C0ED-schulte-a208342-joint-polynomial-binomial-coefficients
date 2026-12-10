@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-164113-C0ED-schulte-a208342-joint-polynomial-binomial-coefficients",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $u(n,x)$ and $v(n,x)$ be the polynomials with nonnegative integer coefficients in the joint recurrence below. Write $T(n,k)=[x^{k-1}]u(n,x)$ for the coefficient of $x^{k-1}$ in the first polynomial.\n\nProve that for every pair of positive integers $n,k$ with $1\\le k\\le n$,\n$$\nT(n,k)=\\sum_{j=0}^{\\left\\lfloor (k-1)/2\\right\\rfloor}\n\\binom{k-1-j}{j}\\binom{n-k+j}{j}.\n$$",
+          "title": "Schulte's OEIS A208342 conjecture on coefficients of a jointly generated polynomial pair",
+          "value": "The identity evaluates every entry of the triangular array directly by a finite sum of products of binomial coefficients, giving a closed formula for the coefficients of the first polynomial in the coupled recurrence."
+        },
+        "zh": {
+          "statement": "设 $u(n,x)$ 和 $v(n,x)$ 是由下述联立递推定义的非负整数系数多项式。记 $T(n,k)=[x^{k-1}]u(n,x)$ 为第一个多项式中 $x^{k-1}$ 的系数。\n\n证明对任意正整数 $n,k$，只要 $1\\le k\\le n$，都有\n$$\nT(n,k)=\\sum_{j=0}^{\\left\\lfloor (k-1)/2\\right\\rfloor}\n\\binom{k-1-j}{j}\\binom{n-k+j}{j}.\n$$",
+          "title": "Schulte 的 OEIS A208342 猜想：联立递推多项式的系数公式",
+          "value": "该恒等式将三角阵列的每个元素表示为有限个二项式系数乘积之和，给出联立递推中第一个多项式的系数闭式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Werner Schulte"
+        ],
+        "locator": "OEIS A208342, NAME and FORMULA. The opening three formula lines define the joint recurrence and its initial values. The final FORMULA line, dated 7 March 2017 and signed Werner Schulte, gives the binomial sum for positive n and k with k at most n and explicitly marks it “(conjectured)”.",
+        "path": "README.md",
+        "prior_credit": "Werner Schulte posed the binomial coefficient conjecture in the FORMULA entry dated 7 March 2017 in OEIS A208342, whose entry author is Clark Kimberling. The cited TrureTuring theorem at revision 5c944556f920f3b2806b458e82866ad0544e7b5b proves the full identity for all positive row and column indices with the column at most the row.",
+        "revision": "f1fc12054800aa9665fa60a935f93aeeabd3b09d",
+        "sha256": "76df6b7edef729dcca4d50fb3ffc82e5cd50e5d812638da820d3f785c2804852"
+      },
+      "state": "preparing",
+      "target_digest": "ce754aa9bf769edc656b4e9ef2130c8c75df202bbcac54e0fd6d8b299bb0ff9b"
+    }
+  }
 }
